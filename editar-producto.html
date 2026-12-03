@@ -5,24 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Editar producto | SuperStock</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <!-- Protección: si no hay sesión, encabezado.js devuelve al login -->
+  <script src="js/config.js"></script>
+  <script src="js/sesion.js"></script>
+  <script src="js/pages/encabezado.js"></script>
 </head>
 <body>
   <header class="encabezado">
     <div class="encabezado__contenido">
-      <a href="index.html" class="marca"><span class="marca__logo"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10h9.2L19 7H6.2M9 19a1 1 0 100 .01M17 19a1 1 0 100 .01"/></svg></span>SuperStock</a>
+      <a href="app.html" class="marca"><span class="marca__logo"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10h9.2L19 7H6.2M9 19a1 1 0 100 .01M17 19a1 1 0 100 .01"/></svg></span>SuperStock</a>
       <nav class="menu" aria-label="Principal">
-        <a href="index.html" class="menu__enlace">Inicio</a>
-        <a href="productos.html" class="menu__enlace menu__enlace--activo">Productos</a>
+        <a href="app.html" class="menu__enlace menu__enlace--activo">Inventario</a>
         <a href="registrar-producto.html" class="boton boton--primario boton--pequeno"><span aria-hidden="true">+</span><span class="menu__nuevo"> Nuevo</span></a>
+        <span class="menu__usuario" id="usuario-actual"></span>
+        <button type="button" class="boton boton--secundario boton--pequeno" id="cerrar-sesion">Salir</button>
       </nav>
     </div>
   </header>
   <main class="contenedor contenedor--estrecho">
     <h1 class="titulo-pagina">Editar producto</h1>
     <p class="subtitulo-pagina">Modifica los campos y guarda los cambios.</p>
+    <div id="aviso" class="aviso" role="status" hidden></div>
 
     <p id="mensaje-no-encontrado" class="subtitulo-pagina" hidden>
-      No se encontró el producto. <a href="productos.html" class="enlace-volver">Volver al listado</a>
+      No se encontró el producto. <a href="app.html" class="enlace-volver">Volver al listado</a>
     </p>
 
     <form class="formulario" action="#" method="post" novalidate>
@@ -101,22 +107,32 @@
           <label for="proveedor">Proveedor</label>
           <input type="text" id="proveedor" name="proveedor" placeholder="Nombre del proveedor">
         </div>
+
+
+        <fieldset class="campo-estado">
+          <legend>Estado del producto</legend>
+          <label class="opcion-estado"><input type="radio" name="estado" id="estado-activo" value="activo" checked> Activo</label>
+          <label class="opcion-estado"><input type="radio" name="estado" id="estado-inactivo" value="inactivo"> Inactivo</label>
+        </fieldset>
       </div>
+
+
       <div class="formulario__pie">
-        <a href="productos.html" class="boton boton--secundario">Cancelar</a>
+        <a href="app.html" class="boton boton--secundario">Cancelar</a>
         <button type="submit" class="boton boton--primario">Guardar cambios</button>
       </div>
     </form>
   </main>
-  <script src="js/modelo/almacenamiento.js"></script>
-  <script src="js/modelo/productos.js"></script>
-  <script src="js/modelo/validaciones.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/productos.service.js"></script>
+  <script src="js/utilidades/inventario.js"></script>
   <script src="js/utilidades/codigo-barras.js"></script>
   <script src="js/utilidades/imagen.js"></script>
-  <script src="js/vistas/aviso.js"></script>
-  <script src="js/vistas/errores-campo.js"></script>
-  <script src="js/vistas/vista-imagen.js"></script>
-  <script src="js/vistas/vista-formulario.js"></script>
-  <script src="js/controladores/vista-edicion.js"></script>
+  <script src="js/pages/comun/aviso.js"></script>
+  <script src="js/pages/comun/errores-campo.js"></script>
+  <script src="js/pages/comun/imagen-formulario.js"></script>
+  <script src="js/pages/comun/formulario.js"></script>
+  <script src="js/pages/comun/estado-formulario.js"></script>
+  <script src="js/pages/editar.js"></script>
 </body>
 </html>

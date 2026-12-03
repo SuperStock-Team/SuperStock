@@ -1,3 +1,4 @@
+// app.html: dibuja la tabla de productos y maneja el buscador.
 const cuerpoTabla = document.getElementById("cuerpo-tabla");
 const mensajeVacio = document.getElementById("mensaje-vacio");
 
@@ -143,12 +144,46 @@ function mostrarProductos(productos) {
 
 const campoBuscador = document.getElementById("buscador");
 
+// Copia en memoria de lo que devolvió la API. El buscador filtra sobre esta
+// lista sin volver a pedirle todo a la API en cada tecla.
+let productosCargados = [];
+
 function actualizarListado() {
-  const productosFiltrados = filtrarProductos(obtenerProductos(), campoBuscador.value);
-  mostrarProductos(productosFiltrados);
+  mostrarProductos(filtrarProductos(productosCargados, campoBuscador.value));
+}
+
+// Reemplaza un producto de la lista en memoria (después de un PATCH)
+function reemplazarEnLista(productoActualizado) {
+  productosCargados = productosCargados.map((producto) =>
+    producto.id === productoActualizado.id ? productoActualizado : producto
+  );
+  actualizarListado();
+}
+
+// Quita un producto de la lista en memoria (después de un DELETE)
+function quitarDeLista(id) {
+  productosCargados = productosCargados.filter((producto) => producto.id !== id);
+  actualizarListado();
+}
+
+function buscarEnLista(id) {
+  return productosCargados.find((producto) => producto.id === id);
+}
+
+async function cargarProductos() {
+  mensajeVacio.textContent = "Cargando productos…";
+  mensajeVacio.hidden = false;
+  try {
+    productosCargados = await listarProductos(); // GET /productos
+    mensajeVacio.textContent = "No hay productos para mostrar.";
+    actualizarListado();
+  } catch (error) {
+    mensajeVacio.textContent = error.message;
+    mostrarAviso(error.message, "error");
+  }
 }
 
 campoBuscador.addEventListener("input", actualizarListado);
 
-actualizarListado();
+cargarProductos();
 mostrarAvisoPendiente();

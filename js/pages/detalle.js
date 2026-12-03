@@ -1,3 +1,4 @@
+// detalle-producto.html: muestra un producto traído de la API.
 const idProducto = new URLSearchParams(window.location.search).get("id");
 
 function escribirTexto(idElemento, texto) {
@@ -51,10 +52,17 @@ function mostrarProductoNoEncontrado() {
   document.getElementById("mensaje-no-encontrado").hidden = false;
 }
 
-const productoSeleccionado = buscarProductoPorId(idProducto);
-
-if (productoSeleccionado) {
-  mostrarDetalleProducto(productoSeleccionado);
-} else {
-  mostrarProductoNoEncontrado();
+async function cargarDetalle() {
+  const contenido = document.getElementById("contenido-detalle");
+  contenido.hidden = true; // se muestra cuando llegan los datos
+  try {
+    const producto = await obtenerProducto(idProducto); // GET /productos/:id
+    mostrarDetalleProducto(producto);
+    contenido.hidden = false;
+  } catch (error) {
+    if (error.estado === 404) mostrarProductoNoEncontrado();
+    else mostrarAviso(error.message, "error");
+  }
 }
+
+cargarDetalle();

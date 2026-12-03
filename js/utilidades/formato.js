@@ -5,7 +5,7 @@ function formatearPrecio(precio) {
 }
 
 function formatearFecha(fechaIso) {
-  if (fechaIso === "") return "Sin fecha";
+  if (!fechaIso) return "Sin fecha"; // la API manda null cuando no hay fecha
   const [anio, mes, dia] = fechaIso.split("-");
   return `${Number(dia)} de ${MESES_ABREVIADOS[Number(mes) - 1]} de ${anio}`;
 }

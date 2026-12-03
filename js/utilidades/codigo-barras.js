@@ -37,3 +37,19 @@ function generarSvgEan13(codigo) {
     <g fill="#0f172a">${rectangulos}${numeros}</g>
   </svg>`;
 }
+
+// ---------- Validación rápida del EAN-13 (solo para la vista previa) ----------
+// La validación de verdad la hace la API; esto solo decide si ya se
+// puede dibujar el código mientras el usuario escribe.
+
+function calcularDigitoVerificador(primeros12Digitos) {
+  const suma = primeros12Digitos.split("").reduce((total, digito, posicion) => {
+    const peso = posicion % 2 === 0 ? 1 : 3;
+    return total + Number(digito) * peso;
+  }, 0);
+  return (10 - (suma % 10)) % 10;
+}
+
+function esEan13Valido(codigo) {
+  return /^\d{13}$/.test(codigo) && calcularDigitoVerificador(codigo.slice(0, 12)) === Number(codigo[12]);
+}

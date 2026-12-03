@@ -203,16 +203,44 @@ img { max-width: 100%; }
 .vista-previa { grid-row: span 2; }
 .imagen-previa img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
 .campo-imagen__controles { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+.campo-estado { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; display: flex; align-items: center; gap: 24px; }
+.campo-estado legend { float: left; padding: 0; margin-right: 24px; font-size: 0.8rem; font-weight: 500; }
+.opcion-estado { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer; }
+.opcion-estado input { accent-color: var(--verde); width: 16px; height: 16px; margin: 0; }
+
 .detalle__imagen {
   width: 100%; max-width: 240px; aspect-ratio: 1; margin: 0 auto; display: block; object-fit: cover;
   border: 1px solid var(--borde); border-radius: 12px; background: var(--blanco);
 }
+
+
+
+/* 10c. Login y registro (index.html) y sesión en el encabezado */
+.acceso { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; min-height: calc(100vh - 140px); }
+.acceso__presentacion .portada__titulo { margin: 12px 0; }
+.acceso__lista { margin: 20px 0 0; padding-left: 20px; color: var(--texto-suave); font-size: 0.9rem; }
+.acceso__lista li { margin-bottom: 6px; }
+.acceso__tarjeta { max-width: 420px; width: 100%; justify-self: end; }
+.acceso__formulario { display: flex; flex-direction: column; gap: 16px; }
+.acceso__formulario .boton { width: 100%; margin-top: 4px; }
+.pestanas { display: flex; gap: 4px; padding: 4px; margin-bottom: 20px; background: var(--fondo); border-radius: var(--radio); }
+.pestana {
+  flex: 1; padding: 8px; font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--texto-suave);
+  background: none; border: 0; border-radius: 6px; cursor: pointer;
+}
+.pestana--activa { background: var(--blanco); color: var(--verde); box-shadow: var(--sombra); }
+.aviso--error { background: var(--rojo-claro); color: var(--rojo); border-color: #fecdd3; }
+.boton:disabled { opacity: 0.6; cursor: wait; }
+.menu__usuario { margin-left: 8px; font-size: 0.8rem; color: var(--texto-suave); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 11. Tableta */
 @media (max-width: 900px) {
   .rejilla-4 { grid-template-columns: repeat(2, 1fr); }
   .portada__titulo { font-size: 2.2rem; }
   .detalle { grid-template-columns: 1fr; }
+  .acceso { grid-template-columns: 1fr; gap: 24px; min-height: 0; }
+  .acceso__tarjeta { justify-self: center; }
 }
 
 /* 12. Celular */
@@ -221,6 +249,7 @@ img { max-width: 100%; }
   .menu { gap: 2px; font-size: 0.8rem; }
   .menu__enlace { padding: 6px 8px; }
   .menu__nuevo { display: none; }
+  .menu__usuario { display: none; }
   .contenedor { padding: 24px 16px 40px; }
   .portada__titulo { font-size: 1.9rem; }
   .portada__botones { flex-direction: column; }
